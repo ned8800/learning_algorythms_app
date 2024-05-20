@@ -27,11 +27,8 @@ function Content() {
         .catch(err => console.log(err));
     });
 
-    const result = md.render(`${post}`);
-    // const result = md.render('# markdown-it rulezz!');
-    const fin = parse(`${result}`)
+    const fin = parse(`${md.render(`${post}`)}`);
     return (
-        // <div dangerouslySetInnerHTML={{ __html: `${result}` }} />
         <div>
             {fin}
         </div>
