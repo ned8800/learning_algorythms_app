@@ -1,3 +1,9 @@
+:root {
+  --bg-color-light-gray: #CDCDCD;
+  --item-text-black: #333;
+}
+
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -5,9 +11,51 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  padding-top: 4.5rem;
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+main {
+  align-items: center;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+main .item {
+  width: 30%;
+  margin-bottom: 50px;
+  background: var(--bg-color-light-gray);
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+  position: relative;
+  padding-bottom: 20px;
+}
+main .item img {
+  width: 100%;
+  border-radius: 10px 10px 0 0;
+  transition: transform 200ms ease;
+}
+
+main .item img:hover {
+  transform: scale(1.05);
+}
+
+main p, main b, main h2 {
+  margin: 10px 20px;
+  color: var(--item-text-black);
+}
+
+main .reduct  {
+  position: absolute;
+  width: 80%;
+  text-align: center;
+  margin: 0px 20px;
 }

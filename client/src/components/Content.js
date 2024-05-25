@@ -1,8 +1,9 @@
 import React, {useEffect, useState} from "react";
 
 import parse from 'html-react-parser';
-
 import markdownit from 'markdown-it';
+
+import './Content.css'
 
 const md = markdownit({
     html: true,
@@ -16,7 +17,7 @@ function Content() {
     const [post, setPost] = useState('');
 
     useEffect(() => {
-        import(`./markdown/${fileName}`)
+        import(`../markdown/${fileName}`)
         .then(res => {
             fetch(res.default)
             .then(res => res.text())
@@ -29,7 +30,7 @@ function Content() {
 
     const fin = parse(`${md.render(`${post}`)}`);
     return (
-        <div>
+        <div className="markdown-content-block">
             {fin}
         </div>
     )

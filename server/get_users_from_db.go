@@ -12,10 +12,10 @@ import (
 
 const (
 	host     = "localhost"
-	port     = 5432
+	port     = 5433
 	user     = "ned8800"
 	password = "123456"
-	dbname   = "testDB"
+	dbname   = "learningAlgorythmsDB"
 )
 
 type User struct {
@@ -44,7 +44,7 @@ func getUsers(w http.ResponseWriter, r *http.Request) {
 	}
 	defer db.Close()
 
-	rows, err := db.Query("SELECT id, name, email FROM users")
+	rows, err := db.Query("SELECT id, login, email FROM users")
 	if err != nil {
 		log.Fatal(err)
 	}
