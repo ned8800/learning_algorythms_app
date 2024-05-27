@@ -8,7 +8,6 @@ CREATE TABLE items (
   PRIMARY KEY (id)
 );
 
-
 INSERT INTO items (id, title, description, updated) VALUES
 (1,	'database/sql',	'Рассказать про базы данных',	'rvasily'),
 (2,	'memcache',	'Рассказать про мемкеш с примером использования',	NULL);
@@ -25,6 +24,18 @@ CREATE TABLE users (
 );
 
 INSERT INTO users (id, login, password, email, info, updated) VALUES
-(1,	'rvasily',	'love',	'rvasily@example.com',	'none',	NULL);
+(1,	'admin',	'123456',	'admin@example.com',	'none',	NULL);
 
--- 2017-11-22 23:33:12
+
+DROP TABLE IF EXISTS articles;
+CREATE TABLE articles (
+  id SERIAL NOT NULL ,
+  title varchar(255) NOT NULL,
+  path_to_md varchar(255) NOT NULL,
+
+  PRIMARY KEY (id)
+);
+
+INSERT INTO articles (id, title, path_to_md) VALUES
+(1,	'Обход_графа',	'./markdown/Обход_графа.md'),
+(2,	'Обход_графа2',	'./markdown/Обход_графа.md');

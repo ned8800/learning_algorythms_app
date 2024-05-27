@@ -1,17 +1,31 @@
 package main
 
 import (
-	"fmt"
 	"log"
 	"net/http"
+
+	"github.com/gorilla/mux"
 )
 
+// const (
+// 	host     = "localhost"
+// 	port     = 5433
+// 	user     = "ned8800"
+// 	password = "123456"
+// 	dbname   = "learningAlgorythmsDB"
+// )
+
 func main() {
-	http.HandleFunc("/users", getUsers)
+	r := mux.NewRouter()
 
-	// fs := http.FileServer(http.Dir("../client/build"))
-	// http.Handle("/", fs)
+	r.HandleFunc("/users", getUsers).Methods("GET")
+	r.HandleFunc("/markdownfile", markdownFileHandler).Methods("GET")
 
-	fmt.Println("http://127.0.0.1:8000")
+	r.HandleFunc("/articles", getArticlesInfo).Methods("GET")
+	r.HandleFunc("/article", getArticleInfoByID).Methods("GET")
+
+	http.Handle("/", enableCORS(r))
+
+	log.Println("http://127.0.0.1:8000")
 	log.Fatal(http.ListenAndServe(":8000", nil))
 }

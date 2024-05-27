@@ -1,14 +1,13 @@
 import React, { Component } from 'react'
-import { Card, Col, Container, ListGroup, Row } from 'react-bootstrap'
+import { Card, Col, Container, Row } from 'react-bootstrap'
+import { Link } from 'react-router-dom'
 
 import './Articles.css'
-import { Link } from 'react-router-dom'
 
 const styles={
   cardStyle:{
      'flexDirection': 'row',
      'alignItems': 'center',
-    //  'margin': '5px'
   },
   cardImgStyle: {
     width: '150px',
@@ -22,7 +21,7 @@ export default class Articles extends Component {
       <>
       <Container>
         <Row>
-          <Col md="9">
+          <Col md="12">
             <Link to="/article/1" className='border-0 article-card-link' style={{textDecoration: 'none'}}>
               <Card style={styles.cardStyle} className='m-5 article-card'>
                   <Card.Img style={styles.cardImgStyle}
@@ -70,24 +69,6 @@ export default class Articles extends Component {
                   </Card.Body>
               </Card>
             </Link>
-          </Col>
-
-          <Col md="3">
-            <h5 className='text-center mt-5'> Categories </h5>
-            <Card>
-              <ListGroup variant='flash'>
-                <ListGroup.Item> Html/css </ListGroup.Item>
-                <ListGroup.Item> C++ </ListGroup.Item>
-                <ListGroup.Item> Python </ListGroup.Item>
-              </ListGroup>
-            </Card>
-
-            <Card className='mt-3' bg="light">
-              <Card.Body>
-                <Card.Title> Site Widget </Card.Title>
-                <Card.Text> Quis exercitation mollit ipsum irure. </Card.Text>
-              </Card.Body>
-            </Card>
           </Col>
         </Row>
       </Container>

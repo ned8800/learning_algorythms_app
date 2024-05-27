@@ -2,13 +2,36 @@ import React, { Component } from "react";
 import { Container, Navbar, Nav, Form, FormControl, Button } from "react-bootstrap";
 import logoIcon from '../images/LA-logo.png'
 import './header.css'
-import { Route, Routes, BrowserRouter } from "react-router-dom";
 
-import Home from "../pages/Home";
-import About from "../pages/About";
-import Contacts from "../pages/Contacts";
-import Articles from "../pages/Articles";
-import { MyArticleWithParams } from "../pages/Article";
+export async function HandleSearchClick(title) {
+    // Находим элемент FormControl по его классу
+    const formControl = document.querySelector('.my-search-form');
+
+    // Если элемент найден, получаем его значение
+    if (formControl) {
+        const value = formControl.value;
+        console.log('Содержимое FormControl:', value);
+
+        try {
+            const response = await fetch('http://127.0.0.1:8000/articles');
+            // Ожидание преобразования ответа в формат JSON
+            const articlesData = await response.json();
+            // Использование полученных данных
+            console.log(articlesData);
+    
+            const foundArticle = await articlesData.find(item => item.title.includes(value));
+    
+            // После успешного завершения операции, переход по указанному URL
+            window.location.href = `/article/${foundArticle.id}`;
+        } catch (error) {
+            // Обработка ошибок
+            console.error('Ошибка при загрузке данных:', error);
+        }
+    }
+
+
+}
+  
 
 export default class Header extends Component {
     render() {
@@ -28,14 +51,14 @@ export default class Header extends Component {
                         <Navbar.Toggle aria-controls="responsive-navbar-nav" ></Navbar.Toggle>
                         <Navbar.Collapse id="responsive-navbar-nav" className="mt-2">
                             <Nav className="ms-auto">
-                                <Form className="d-flex" >
-                                    <FormControl type="text" placeholder="Поиск" className="me-sm-2"/> 
-                                    <Button variant="outline-info" > Искать </Button>
+                                <Form className="d-flex" onSubmit={HandleSearchClick}>
+                                    <FormControl type="text" placeholder="Поиск" className="me-sm-2 my-search-form" /> 
+                                    <Button variant="outline-info" onClick={HandleSearchClick}> Искать </Button>
                                 </Form>
-                                <Nav.Link href="/">Home</Nav.Link>
-                                <Nav.Link href="/about">About</Nav.Link>
+                                <Nav.Link href="/">Главная</Nav.Link>
+                                <Nav.Link href="/mdeditor">Редактор markdown</Nav.Link>
                                 {/* <Nav.Link href="/contacts">Contacts</Nav.Link> */}
-                                <Nav.Link href="/articles">Articles</Nav.Link>
+                                <Nav.Link href="/articles"> Статьи </Nav.Link>
                             </Nav>
                             
                         </Navbar.Collapse>
@@ -43,22 +66,6 @@ export default class Header extends Component {
                     
                 </Navbar>
                 
-                <BrowserRouter>
-                    <Routes>
-                        <Route path="*" element={<Home />}/>
-
-                        <Route exact path='/' element={<Home />}/>
-
-                        <Route exact path='/about' element={<About />}/>
-
-                        <Route exact path='/contacts' element={<Contacts />}/>
-
-                        <Route exact path='/articles' element={<Articles />}/>
-
-                        <Route path="/article/:id" element={<MyArticleWithParams />} />
-
-                    </Routes>
-                </BrowserRouter>
             </>
         );
     }

@@ -5,4 +5,6 @@
     margin-right: auto;
     padding: 10px;
     background-color: var(--bg-color-light-gray);
+    box-shadow: 4px 5px 10px 0px rgba(34,34,34,1);
 }
+

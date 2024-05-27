@@ -3,6 +3,9 @@ import React from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css'
 import Header from './components/header';
 import './App.css'
+import PagesRouter from './hooks/PagesRouter';
+
+
 
 class App extends React.Component {
     constructor(props) {
@@ -28,9 +31,62 @@ class App extends React.Component {
         return (
             <>
                 <Header></Header>
-                
+                <PagesRouter />
+
             </>
         );
     }
 }
 export default App;
+
+
+
+
+
+// /////////////////
+
+// import React from "react";
+// import Editor from "react-markdown-editor-lite";
+// import ReactMarkdown from "react-markdown";
+// import "react-markdown-editor-lite/lib/index.css";
+
+// import markdownit from 'markdown-it';
+
+
+// const md = markdownit({
+//     html: true,
+//     linkify: true,
+//     typographer: true
+// })
+
+// export default function App() {
+//   const mdEditor = React.useRef(null);
+//   const [value, setValue] = React.useState("xxx");
+
+//   const handleClick = () => {
+//     if (mdEditor.current) {
+//       alert(mdEditor.current.getMdValue());
+//     }
+//   };
+
+//   const handleEditorChange = ({ html, text }) => {
+//     const newValue = text.replace(/\d/g, "");
+//     console.log(newValue);
+//     setValue(newValue);
+//   };
+
+//   return (
+//     <div className="App">
+//       <button onClick={handleClick}>Get value</button>
+//       <Editor
+//         ref={mdEditor}
+//         value={value}
+//         style={{
+//           height: "500px"
+//         }}
+//         onChange={handleEditorChange}
+//         renderHTML={text => md.render(text)}
+//       />
+//     </div>
+//   );
+// }
